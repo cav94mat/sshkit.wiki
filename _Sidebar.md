@@ -1,4 +1,4 @@
 * [🏠 Home](./)  
-* [Server image](/server)
+* [Server image](./server-image)
   * [Configuration]()
   * [Users Management]()
