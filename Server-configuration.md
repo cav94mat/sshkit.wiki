@@ -1,11 +1,11 @@
 The server image loads its configuration from:
-1. **`SSHKIT_`** prefixed environment variables, which affect the behaviour of the server initialization code,
+1. [**`SSHKIT_`** prefixed environment variables](#1-sshkit_-variables), which affect the behaviour of the server initialization code,
    as well as automatic users management, and other SSHKit-provided services,
-2. **`SSHD_`** prefixed environment variables, which control the generation of the `/etc/ssh/sshd_config` file, along with
-3. the **/conf/sshd/** volume/directory, whose files are appended to the end of the `/etc/ssh/sshd_config` file in alphabetical order,
-4. the **/conf/authorized-keys*** volume/directory, which contains the authorized-keys file for every user that is
+2. [**`SSHD_`** prefixed environment variables](#2-sshd_-variables), which control the generation of the `/etc/ssh/sshd_config` file, along with
+3. [the **/conf/sshd/** volume/directory](#3-confsshd-volume-or-directory), whose files are appended to the end of the `/etc/ssh/sshd_config` file in alphabetical order,
+4. [the **/conf/authorized-keys**](#4-confauthorized-keys-volume-or-directory) volume/directory, which contains the authorized-keys file for every user that is
 allowed to login,
-5. the **/conf*** volume/directory, which contains additional files such as the `banner` to be displayed to the users before their authentication.
+5. [the **/conf** volume/directory](#5-conf-volume-or-directory), which contains additional files such as the `banner` to be displayed to the users before their authentication.
 
 ## 1. SSHKit_ variables
 The scripts in the image can be configured through the following environment variables:
