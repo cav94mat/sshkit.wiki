@@ -26,8 +26,6 @@ configuration option they intend to override. The image overrides OpenSSH defaul
 | **SSHD_AllowStreamLocalForwarding**      | `no`                                                                                                                        |
 | **SSHD_AllowTcpForwarding**              | `no`                                                                                                                        |
 | **SSHD_AuthorizedKeysCommand**           | `/bin/sshkit-authorized-keys`                                                                                               |
-| **SSHD_AuthorizedKeysFile**              | `/conf/authorized-keys/%u`                                                                                                  |
-| **SSHD_Banner**                          | `/conf/banner`                                                                                                              |
 | **SSHD_ChallengeResponseAuthentication** | `no`                                                                                                                        |
 | **SSHD_Ciphers**                         | `aes128-ctr,aes192-ctr,aes256-ctr`                                                                                          |
 | **SSHD_GatewayPorts**                    | `no`                                                                                                                        |
