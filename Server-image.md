@@ -28,4 +28,5 @@ relative homonymous _authorized-keys_ file is added to or removed from `/conf/au
 
 ```sh
 $ cat > ./conf/authorized-keys/user
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCae6vLG2tZUcz...
 ```
