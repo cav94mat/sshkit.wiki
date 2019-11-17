@@ -4,7 +4,7 @@ The server image loads its configuration from:
 2. **`SSHD_`** prefixed environment variables, which control the generation of the `/etc/ssh/sshd_config` file, along with
 3. the **/conf/sshd/** volume/directory, whose files are appended to the end of the `/etc/ssh/sshd_config` file in alphabetical order,
 4. the **/conf/authorized-keys*** volume/directory, which contains the authorized-keys file for every user that is
-permitted to login,
+allowed to login,
 5. the **/conf*** volume/directory, which contains additional files such as the `banner` to be displayed to the users before their authentication.
 
 ## 1. SSHKit_ variables
@@ -12,9 +12,9 @@ The scripts in the image can be configured through the following environment var
 
 | Variable                    | Default value                           |                                                                                                                                                                                                            |
 |-----------------------------|-----------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **SSHKIT_LoginMgr**         | `INOTIFY_KEYS`                          | The method to be used to create users. See the **Users management** paragraph for information.                                                                                                            |
-| **SSHKIT_LoginMgr_CmdAdd**  | `/usr/sbin/adduser -D $USER`            | The command used to add users automatically.                                                                                                                                                               |
-| **SSHKIT_LoginMgr_CmdDel**  | `/usr/sbin/deluser --remove-home $USER` | The command used to remove users automatically.                                                                                                                                                            |
+| **SSHKIT_LoginMgr**         | `INOTIFY_KEYS`                          | The method to be used to create users. Refer to the [Users management](./server-users-management) section for information.                                                                                                            |
+| **SSHKIT_LoginMgr_CmdAdd**  | `/usr/sbin/adduser -D "$USER"`            | The command used to add users automatically.                                                                                                                                                               |
+| **SSHKIT_LoginMgr_CmdDel**  | `/usr/sbin/deluser --remove-home "$USER"` | The command used to remove users automatically.                                                                                                                                                            |
 | **SSHKIT_UserSuppliedKeys** | (_empty_)                               | A path relative to the user home directory to load authorized keys from, if the image-provided _AuthorizedKeysCommand_ is in use. Empty to discard user-provided authorized-keys files (default behavior). |
 
 ## 2. SSHD_ variables
@@ -44,8 +44,14 @@ configuration option they intend to override. The image overrides OpenSSH defaul
 | **SSHD_Subsystem**                       | `sftp /usr/lib/ssh/sftp-server`                                                                                             |
 
 ## 3. `/conf/sshd/` volume or directory
-Additionally, files in `/conf/sshd/*` are first sorted alphabetically, and then read and appended to the end of the `/etc/ssh/sshd_config` file. This is useful for defining options that can't be set via variables matching, such as `Match` groups.
+Files in `/conf/sshd/*` are first sorted alphabetically, and then their content is appended to the end of the `/etc/ssh/sshd_config` generated file. This is useful for defining options that can't be set via environment variables, such as `Match` groups.
 
 ## 4. `/conf/authorized-keys` volume or directory
+Files in this directory should be named after the user they intend to provide public keys for, without any other extension, suffix or prefix.
+
+Unless specified otherwise in configuration, the script in the image will [automatically create or delete users](./server-users-management) as soon as a file is added to or removed from this directory.
 
 ## 5. `/conf` volume or directory
+Additional configuration files are loaded from this directory, such as:
+
+* **/conf/banner**: The message presented to users before they authenticate.
