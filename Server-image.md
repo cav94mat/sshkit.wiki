@@ -1,8 +1,9 @@
 # cav94mat/sshkit-server
 The server image, once run, starts an OpenSSH server listening on the default
 port (22), accepting only SSHv2 pubkey-authenticated connections, and forbidding
-any kind of tunnelling or service/port forwarding. Settings can be overridden via
-environment variables, configuration files and mounted volumes:
+any kind of tunnelling or service/port forwarding. These and other [settings can be
+overridden](./server-configuration) via environment variables, configuration files
+and mounted volumes:
 
 ```yaml
 # docker-compose.yml
