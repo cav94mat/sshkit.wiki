@@ -23,5 +23,9 @@ volumes:
     data:
 ```
 
-> Unless changed by settings, users are automatically created and deleted whenever the
-> relative homonymous _authorized-keys_ file is added to or removed from `/conf/authorized-keys/`.
+Unless changed by settings, users are automatically created and deleted whenever the
+relative homonymous _authorized-keys_ file is added to or removed from `/conf/authorized-keys/`:
+
+```sh
+$ cat > ./conf/authorized-keys/user
+```
