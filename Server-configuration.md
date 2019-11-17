@@ -5,7 +5,7 @@ The server image loads its configuration from:
 3. [the **/conf/sshd/** volume/directory](#3-confsshd-volume-or-directory), whose files are appended to the end of the `/etc/ssh/sshd_config` file in alphabetical order,
 4. [the **/conf/authorized-keys**](#4-confauthorized-keys-volume-or-directory) volume/directory, which contains the authorized-keys file for every user that is
 allowed to login,
-5. [the **/conf** volume/directory](#5-conf-volume-or-directory), which contains additional files such as the `banner` to be displayed to the users before their authentication.
+5. [the **/conf/etc** volume/directory](#5-conf-volume-or-directory), which contains additional files such as the `banner` to be displayed to the users before their authentication.
 
 ## 1. SSHKit_ variables
 The scripts in the image can be configured through the following environment variables:
@@ -49,7 +49,7 @@ Files in this directory should be named after the user they intend to provide pu
 
 Unless specified otherwise in configuration, the script in the image will [automatically create or delete users](./server-users-management) as soon as a file is added to or removed from this directory.
 
-## 5. `/conf` volume or directory
-Additional configuration files are loaded from this directory, such as:
+## 5. `/conf/etc` volume or directory
+Files in this directory are symlinked in the container `/etc` directory when the container is started, overwriting existing files.
 
 * **/conf/banner**: The message presented to users before they authenticate.
